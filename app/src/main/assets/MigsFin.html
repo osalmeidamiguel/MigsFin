@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MigsFin</title>
+<style>
+:root{--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--mu:#98989d;--ac:#0a84ff}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:16px -apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+button,input{font:inherit;color:inherit;border:0;outline:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;gap:6px;justify-content:center;padding:14px;background:linear-gradient(#000c,#0000)}
+nav a{padding:8px 18px;border-radius:99px;color:var(--mu);text-decoration:none;font-weight:600;cursor:pointer}
+nav a.on,nav a:focus{background:#ffffff26;color:#fff;outline:0}
+.f{outline:0;transition:transform .15s}
+.f:focus{transform:scale(1.07);box-shadow:0 0 0 3px #fff;z-index:2}
+.hero{height:70vh;min-height:360px;background-size:cover;background-position:center top;display:flex;align-items:flex-end;padding:0 5% 40px;position:relative}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 5%,#0000 60%),linear-gradient(90deg,#000a,#0000 60%)}
+.hero>div{position:relative;z-index:1;max-width:560px}
+h1{font-size:2.4rem;margin-bottom:8px}h2{font-size:1.25rem;margin:26px 5% 10px}
+.meta{color:var(--mu);margin:6px 0 12px;font-size:.95rem}
+.ov{color:#d1d1d6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:16px}
+.btn{background:#fff;color:#000;padding:10px 26px;border-radius:10px;font-weight:700;margin-right:8px;cursor:pointer;display:inline-block}
+.btn.g{background:#ffffff33;color:#fff}
+.row{display:flex;gap:14px;overflow-x:auto;padding:10px 5% 14px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.c{flex:0 0 auto;width:150px;cursor:pointer;border-radius:10px}
+.c.w{width:260px}
+.c .im{aspect-ratio:2/3;background:var(--card) center/cover;border-radius:10px;position:relative;overflow:hidden}
+.c.w .im{aspect-ratio:16/9}
+.c p{font-size:.85rem;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c small{color:var(--mu)}
+.bar{position:absolute;left:0;bottom:0;height:4px;background:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:90px 5% 30px}
+.pg{padding-top:70px}
+.login{max-width:360px;margin:12vh auto;display:grid;gap:12px;padding:20px}
+.login input{background:var(--card);padding:14px;border-radius:10px}
+.login .btn{text-align:center}
+video{position:fixed;inset:0;width:100%;height:100%;background:#000;z-index:20}
+.x{position:fixed;top:14px;left:14px;z-index:21;background:#0009;padding:8px 16px;border-radius:99px;cursor:pointer}
+.sel{display:flex;gap:8px;padding:6px 5%;flex-wrap:wrap}
+.sel span{padding:6px 14px;border-radius:99px;background:var(--card);cursor:pointer}
+.sel .on{background:#fff;color:#000}
+.ep{display:flex;gap:12px;padding:8px 5%;cursor:pointer;align-items:center}
+.ep .im{width:160px;aspect-ratio:16/9;background:var(--card) center/cover;border-radius:8px;position:relative;overflow:hidden;flex:none}
+.pc{position:fixed;top:14px;right:14px;z-index:21;display:flex;gap:8px;transition:opacity .3s}.pc span,.pm div{background:#000a;padding:8px 16px;border-radius:99px;cursor:pointer}.x{transition:opacity .3s}.pm{display:none;position:fixed;right:14px;top:60px;z-index:22;background:#1c1c1ee6;border-radius:14px;padding:10px;max-height:70vh;overflow:auto;min-width:220px}.pm h3{padding:6px 10px}.pm div{display:block;border-radius:8px;margin:2px 0}.pm .on{background:#fff;color:#000}
+nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap;font-size:.9rem;padding:8px 14px}#mp{display:none;position:fixed;left:0;right:0;bottom:0;z-index:15;background:#1c1c1ee6;backdrop-filter:blur(20px);padding:10px 5%;align-items:center;gap:14px}#mp .mi{width:48px;height:48px;border-radius:8px;background:var(--card) center/cover}#mp .mt{flex:1;min-width:0}#mp span{padding:8px 12px;border-radius:99px;cursor:pointer;font-size:1.1rem}.mbar{height:3px;background:#ffffff33;margin-top:6px}#mpb{height:3px;background:var(--ac);width:0}.ph{position:fixed;inset:0;background:#000 center/contain no-repeat;z-index:18}.phc{position:fixed;bottom:20px;right:20px;z-index:21}.phc span{background:#000a;padding:10px 18px;border-radius:99px;cursor:pointer}#lyr{position:fixed;inset:0;z-index:30;background:#000f;overflow:auto;padding:90px 10%;font-size:1.6rem;line-height:1.8}#lyr p{color:#8e8e93}#lyr p.on{color:#fff;font-weight:700}#lyr .x{z-index:31}.sk{position:fixed;right:5%;bottom:90px;z-index:22;background:#fffd;color:#000;padding:12px 22px;border-radius:10px;font-weight:700;cursor:pointer}/* ===== MigsFin UI v2 — estilo Apple TV ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+body{font-family:-apple-system,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;background:#000}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.11)}}
+#app>:not(nav):not(.bp){animation:in .6s var(--ease) both}
+.f{transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s,color .25s,opacity .3s}
+nav{left:50%;right:auto;transform:translateX(-50%);top:16px;padding:5px;gap:2px;border-radius:99px;background:rgba(44,44,48,.55);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 10px 30px rgba(0,0,0,.4);max-width:min(940px,calc(100vw - 290px));width:max-content}
+nav a{padding:8px 15px;font-size:.88rem;border-radius:99px}
+nav a.on{background:rgba(255,255,255,.2);color:#fff}
+nav a.f:hover{color:#fff;background:rgba(255,255,255,.12)}
+nav a.f:focus{background:#fff;color:#000;transform:none;box-shadow:none}
+.bp{position:fixed;left:24px;top:16px;z-index:10;display:flex;align-items:center;gap:8px;padding:9px 18px 9px 14px;border-radius:99px;background:rgba(44,44,48,.55);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);cursor:pointer;font-size:.9rem}
+.bp span{font-size:1.3rem;line-height:1;opacity:.8}
+.bp:hover,.bp:focus{background:#fff;color:#000;transform:none;box-shadow:none}
+@media(max-width:900px){.bp{display:none}nav{max-width:96vw}}
+/* hero carrossel */
+.hero2{position:relative;height:76vh;min-height:430px;overflow:hidden}
+.hbs{position:absolute;inset:0}
+.hb{position:absolute;inset:0;background-size:cover;background-position:center 20%;opacity:0;transition:opacity 1.2s ease;transform:scale(1.04)}
+.hb.on{opacity:1;animation:kb 24s ease-out both}
+.hero2:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#000 0%,#000a 14%,#0000 42%),linear-gradient(90deg,#000c 0%,#0000 58%),linear-gradient(180deg,#0008,#0000 22%)}
+.hc{position:absolute;left:5%;bottom:84px;z-index:2;max-width:580px}
+.hin{animation:in .8s var(--ease) both}
+.tg{display:block;color:#ffffffb3;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.ht{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:800;letter-spacing:.26em;text-transform:uppercase;line-height:1.05;margin:0 0 12px;text-shadow:0 4px 30px #0008}
+.ht.lo{font-size:clamp(1.8rem,3.6vw,2.8rem);letter-spacing:.06em}
+.lg{max-width:min(420px,70vw);max-height:120px;object-fit:contain;display:block;margin-bottom:12px;filter:drop-shadow(0 4px 24px #000a)}
+.hm{color:#ffffffcc;font-size:.95rem;margin-bottom:8px}
+.rt{border:1px solid #ffffff80;border-radius:4px;padding:0 6px;font-size:.75rem;margin:0 6px}
+.ov2{color:#ffffffbf;max-width:480px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:20px}
+.ha{display:flex;gap:12px;align-items:center}
+.dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:7px;align-items:center;padding:9px 13px;border-radius:99px;background:rgba(60,60,64,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.dots i{width:7px;height:7px;border-radius:99px;background:#ffffff59;transition:all .45s var(--ease);cursor:pointer}
+.dots i.on{width:24px;background:#fff}
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:12px 30px;font-weight:700;font-size:1rem;margin-right:8px;transition:transform .3s var(--ease),box-shadow .3s,background .25s}
+.btn:hover{transform:scale(1.05)}.btn:active{transform:scale(.97)}
+.btn.g{background:rgba(120,120,128,.42);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff}
+.btn.g:hover{background:rgba(150,150,158,.55)}
+.btn.f:focus{transform:scale(1.08);box-shadow:0 0 0 3px #ffffff59,0 12px 30px #0008}
+.ib{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(120,120,128,.42);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:1.25rem;font-weight:600;cursor:pointer}
+.ib:hover{background:rgba(160,160,168,.6);transform:scale(1.1)}.ib:active{transform:scale(.93)}
+.ib.f:focus{background:#fff;color:#000;transform:scale(1.12);box-shadow:0 8px 24px #0008}
+/* linhas e cartões */
+h2{font-size:1.2rem;font-weight:700;margin:14px 5% 0;color:#e5e5ea;letter-spacing:-.01em}
+.row{padding:22px 5% 30px;margin:-8px 0 -10px;scroll-behavior:smooth}
+.c{width:154px}.c.w{width:270px}
+.c.f:focus{transform:none;box-shadow:none}
+.c .im{border-radius:14px;background:#1c1c1e;box-shadow:0 8px 22px #0007;transition:transform .3s var(--ease),box-shadow .4s var(--ease);will-change:transform}
+.c .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.c .im img.ld{opacity:1}
+.c .im:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff38,#0000 58%);opacity:0;transition:opacity .35s;pointer-events:none}
+.c:hover .im,.kb .c.f:focus .im{transform:scale(1.07) translateY(-4px);box-shadow:0 24px 48px #000a,0 0 0 2px #ffffff80}
+.c:hover .im:after,.kb .c.f:focus .im:after{opacity:1}
+.c p{font-weight:600;font-size:.88rem;margin-top:9px;transition:opacity .3s}
+.c small{font-weight:400}
+.pd{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#000a;font-style:normal;font-size:.7rem;display:flex;align-items:center;justify-content:center;z-index:1}
+.bar{height:4px;border-radius:4px;background:var(--ac);box-shadow:0 0 8px var(--ac);z-index:1}
+.c .im .bar{left:0;bottom:0}
+.grid{gap:22px 18px}
+.sel span{background:rgba(120,120,128,.28);transition:all .25s var(--ease)}.sel span:hover{background:rgba(160,160,168,.4);transform:scale(1.05)}
+.sel .on{background:#fff;color:#000}
+.ep{border-radius:14px;transition:background .25s,transform .3s var(--ease)}.ep:hover{background:#ffffff14}
+.ep .im{border-radius:10px}
+.login{animation:in .7s var(--ease) both}
+.login input{transition:box-shadow .25s,background .25s}.login input:focus{background:#2c2c2e;box-shadow:0 0 0 2px #ffffff80}
+.login h1{letter-spacing:-.02em;font-weight:800}
+.hero h1{font-weight:800;letter-spacing:-.01em;text-shadow:0 4px 30px #0008}
+::-webkit-scrollbar{width:0;height:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#app>:nth-child(3){animation-delay:0.05s}
+#app>:nth-child(4){animation-delay:0.10s}
+#app>:nth-child(5){animation-delay:0.15s}
+#app>:nth-child(6){animation-delay:0.20s}
+#app>:nth-child(7){animation-delay:0.25s}
+#app>:nth-child(8){animation-delay:0.30s}
+#app>:nth-child(9){animation-delay:0.35s}
+#app>:nth-child(10){animation-delay:0.40s}
+#app>:nth-child(11){animation-delay:0.45s}
+#app>:nth-child(12){animation-delay:0.50s}
+#app>:nth-child(13){animation-delay:0.55s}
+#app>:nth-child(14){animation-delay:0.60s}
+
+.grid .c,.grid .c.w{width:auto;min-width:0}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.grid.sqg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.c.sq .im{aspect-ratio:1}
+.im.ch{background-origin:content-box;padding:16px}
+body:not(.kb) .f:focus{box-shadow:none;transform:none}
+body:not(.kb) nav a.f:focus:not(.on){background:none;color:var(--mu)}
+body:not(.kb) .ib.f:focus{background:rgba(120,120,128,.42);color:#fff}
+body:not(.kb) .bp:focus{background:rgba(44,44,48,.55);color:#fff}
+</style></head><body>
+<div id="app"></div><div id="mp"></div>
+<script>
+const $=s=>document.querySelector(s),A=$('#app');
+const S=JSON.parse(localStorage.mf||'{}');
+const save=()=>localStorage.mf=JSON.stringify(S);
+S.dev=S.dev||'mf'+Math.random().toString(36).slice(2);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const H=()=>{const a=`MediaBrowser Client="MigsFin", Device="MigsFin", DeviceId="${S.dev}", Version="10.9.0"`+(S.token?`, Token="${S.token}"`:'');return {'Content-Type':'application/json','Authorization':a,'X-Emby-Authorization':a}};
+async function api(p,m='GET',b){const r=await fetch(S.url+p,{method:m,headers:H(),body:b?JSON.stringify(b):undefined});if(!r.ok){window.lastErr=await r.text().catch(()=>'');throw r.status}return r.status==204?null:r.json().catch(()=>null)}
+const U=()=>`/Users/${S.uid}`;
+const tag=i=>i.ImageTags?.Primary?{id:i.Id,t:i.ImageTags.Primary}:i.SeriesPrimaryImageTag?{id:i.SeriesId,t:i.SeriesPrimaryImageTag}:null;
+const img=(id,ty='Primary',w=400)=>`${S.url}/Items/${id}/Images/${ty}?maxWidth=${w}&quality=80`;
+const F='OfficialRating,Genres,CommunityRating,Overview,ProductionYear,RunTimeTicks,UserData,PrimaryImageAspectRatio';
+const pct=i=>i.UserData?.PlayedPercentage||0;
+
+/* ---------- UI ---------- */
+function card(i,wide){
+  const ep=i.Type=='Episode',w=wide||ep;let src;const sq=['MusicAlbum','Audio','MusicArtist','Playlist'].includes(i.Type);
+  if(sq)src=img(i.ImageTags&&i.ImageTags.Primary?i.Id:(i.AlbumId||i.Id),'Primary',360);
+  else if(w&&!ep&&i.BackdropImageTags&&i.BackdropImageTags.length)src=img(i.Id,'Backdrop',480);
+  else if(ep)src=img(i.ImageTags&&i.ImageTags.Primary?i.Id:i.SeriesId,'Primary',480);
+  else src=img(i.ImageTags&&i.ImageTags.Primary||!i.SeriesId?i.Id:i.SeriesId,'Primary',360);
+  const sub=ep?`T${i.ParentIndexNumber||'?'}·E${i.IndexNumber||'?'} ${esc(i.SeriesName||'')}`:(i.AlbumArtist||i.ProductionYear||'');
+  const p=pct(i);
+  return `<div class="c f ${w?'w':''} ${sq?'sq':''}" tabindex="0" data-go="#/item/${i.Id}"><div class="im"><img loading="lazy" decoding="async" alt="" src="${src}" onload="this.classList.add('ld')" onerror="this.remove()">${i.UserData&&i.UserData.Played?'<i class="pd">✓</i>':''}${p>0&&p<95?`<div class="bar" style="width:${p}%"></div>`:''}</div><p>${esc(i.Name)}</p><p><small>${sub}</small></p></div>`}
+
+const row=(t,items,wide)=>items&&items.length?`<h2>${esc(t)}</h2><div class="row">${items.map(i=>card(i,wide)).join('')}</div>`:'';
+const TABS=[['home','Início'],['movies','Filmes'],['shows','Séries'],['music','Música'],['photos','Fotos'],['live','TV ao vivo'],['library','Biblioteca'],['search','Buscar'],['more','Mais'],['profile','Perfil']];
+const nav=a=>`<div class="bp f" tabindex="0" onclick="history.back()"><span>‹</span><b>${(TABS.find(t=>t[0]==a)||['','Voltar'])[1]}</b></div><nav>${TABS.map(([k,l])=>`<a class="f ${a==k?'on':''}" tabindex="0" data-go="#/${k}">${l}</a>`).join('')}</nav>`;
+const bdUrl=(i,w)=>i.BackdropImageTags&&i.BackdropImageTags.length?img(i.Id,'Backdrop',w):i.ParentBackdropItemId?img(i.ParentBackdropItemId,'Backdrop',w):img(i.SeriesId||i.Id,'Primary',w);
+
+
+/* ---------- Algoritmo de recomendação (local, sem custo de servidor) ---------- */
+function recommend(hist,favs,cands){
+  const w={};let n=hist.length;
+  hist.forEach((h,i)=>{const d=1-i/(n+1);(h.Genres||[]).forEach(g=>w[g]=(w[g]||0)+d)});
+  favs.forEach(f=>(f.Genres||[]).forEach(g=>w[g]=(w[g]||0)+2));
+  const tot=Object.values(w).reduce((a,b)=>a+b,0)||1;
+  const yr=new Date().getFullYear();
+  const sc=c=>{let s=0;(c.Genres||[]).forEach(g=>s+=(w[g]||0)/tot*10);
+    s+=(c.CommunityRating||5)*.4+Math.max(0,3-(yr-(c.ProductionYear||yr-10)))*.3+Math.random()*.8;return s};
+  const rec=cands.filter(c=>!c.UserData?.Played).map(c=>({c,s:sc(c)})).sort((a,b)=>b.s-a.s).map(x=>x.c);
+  const topG=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  return{rec,topG}}
+
+/* ---------- Páginas ---------- */
+async function login(){
+  A.innerHTML=`<div class="login"><h1>MigsFin</h1>${(S.accs||[]).map((a,i)=>`<div class="btn g f" tabindex="0" data-acc="${i}">${esc(a.name)}</div>`).join('')}<input id="u" placeholder="Servidor (https://...)" value="${esc(S.url||'')}"><input id="n" placeholder="Usuário"><input id="p" type="password" placeholder="Senha"><div class="btn f" tabindex="0" id="ok">Entrar</div><div class="btn g f" tabindex="0" id="qc">Quick Connect</div><p class="meta" id="er"></p></div>`;
+  bindAcc();$('#qc').onclick=qc;$('#ok').onclick=async()=>{S.url=$('#u').value.trim().replace(/\/$/,'');S.token='';
+    try{const r=await api('/Users/AuthenticateByName','POST',{Username:$('#n').value,Pw:$('#p').value});S.token=r.AccessToken;S.uid=r.User.Id;S.accs=(S.accs||[]).filter(a=>!(a.url==S.url&&a.uid==S.uid));S.admin=!!(r.User.Policy&&r.User.Policy.IsAdministrator);S.accs.push({url:S.url,uid:S.uid,token:S.token,name:r.User.Name,admin:S.admin});save();location.hash='#/home';route()}catch(e){$('#er').textContent='Falha no login ('+e+') '+String(window.lastErr||e.message||'').slice(0,150)}}}
+
+function heroHtml(P){
+  if(!P.length)return '<div style="height:90px"></div>';
+  return `<section class="hero2" id="h2"><div class="hbs">${P.map((p,k)=>`<div class="hb${k?'':' on'}" data-bg="${bdUrl(p[0],1600)}"></div>`).join('')}</div><div class="hc" id="hc"></div><div class="dots" id="dots">${P.map((_,k)=>`<i data-k="${k}"></i>`).join('')}</div></section>`}
+function initHero(P){
+  if(!P.length)return;let k=0;
+  const hbs=[...A.querySelectorAll('.hb')],dots=[...A.querySelectorAll('#dots i')];
+  const load=n=>{const e=hbs[n%hbs.length];if(e&&e.dataset.bg){e.style.backgroundImage=`url('${e.dataset.bg}')`;delete e.dataset.bg}};
+  const go=async i=>{if(i.Type=='Series'){let ep;try{ep=(await api(`/Shows/NextUp?userId=${S.uid}&SeriesId=${i.Id}&Limit=1`)).Items[0]||(await api(`/Shows/${i.Id}/Episodes?userId=${S.uid}&Limit=1`)).Items[0]}catch{}location.hash=ep?'#/play/'+ep.Id:'#/item/'+i.Id}else location.hash='#/play/'+i.Id};
+  const show=n=>{k=(n+P.length)%P.length;load(k);load(k+1);
+    hbs.forEach((e,j)=>e.classList.toggle('on',j==k));dots.forEach((e,j)=>e.classList.toggle('on',j==k));
+    const [i,tag]=P[k];
+    const t=i.ImageTags&&i.ImageTags.Logo?`<img class="lg" src="${img(i.Id,'Logo',600)}" alt="${esc(i.Name)}">`:`<h1 class="ht${i.Name.length>16?' lo':''}">${esc(i.Name)}</h1>`;
+    const mt=[i.Type=='Series'?'Série':'Filme',(i.Genres||[]).slice(0,2).join(' · '),i.ProductionYear].filter(Boolean).join(' · ');
+    $('#hc').innerHTML=`<div class="hin"><small class="tg">${tag}</small>${t}<p class="hm">${mt} ${i.OfficialRating?`<span class="rt">${esc(i.OfficialRating)}</span>`:''} ${i.CommunityRating?'★ '+i.CommunityRating.toFixed(1):''}</p><p class="ov2">${esc(i.Overview||'')}</p><div class="ha"><span class="btn f" tabindex="0" id="hp">▶ Assistir</span><span class="ib f" tabindex="0" id="hf" title="Minha lista">${i.UserData&&i.UserData.IsFavorite?'✓':'+'}</span><span class="ib f" tabindex="0" id="hi" title="Detalhes">i</span><span class="ib f" tabindex="0" id="hn" title="Próximo">›</span></div></div>`;
+    $('#hp').onclick=()=>go(i);$('#hi').onclick=()=>location.hash='#/item/'+i.Id;$('#hn').onclick=()=>show(k+1);
+    $('#hf').onclick=async()=>{const on=$('#hf').textContent=='✓';try{await api(`${U()}/FavoriteItems/${i.Id}`,on?'DELETE':'POST');$('#hf').textContent=on?'+':'✓';i.UserData=i.UserData||{};i.UserData.IsFavorite=!on}catch{}}};
+  dots.forEach((e,j)=>e.onclick=()=>show(j));show(0);
+  clearInterval(window.hTm);window.hTm=setInterval(()=>{if(!A.querySelector('#h2:hover,#h2:focus-within'))show(k+1)},8000)}
+
+async function home(){
+  const sf=p=>p.catch(()=>({Items:[]}));
+  const q=p=>sf(api(`${U()}/Items?Recursive=true&Fields=${F}&${p}`));
+  const [res,nxt,lat,hist,fav,cand]=await Promise.all([
+    sf(api(`${U()}/Items/Resume?Limit=12&Fields=${F}&MediaTypes=Video`)),
+    sf(api(`/Shows/NextUp?userId=${S.uid}&Limit=12&Fields=${F}`)),
+    q('IncludeItemTypes=Movie,Series&SortBy=DateCreated&SortOrder=Descending&Limit=24'),
+    q('IncludeItemTypes=Movie,Episode&Filters=IsPlayed&SortBy=DatePlayed&SortOrder=Descending&Limit=40'),
+    q('IncludeItemTypes=Movie,Series&Filters=IsFavorite&Limit=40'),
+    q('IncludeItemTypes=Movie,Series&SortBy=Random&Limit=300')]);
+  const {rec,topG}=recommend(hist.Items,fav.Items,cand.Items);
+  const hasBd=c=>c.BackdropImageTags&&c.BackdropImageTags.length;
+  const pool=[...rec.filter(hasBd).slice(0,5).map(c=>[c,'Recomendado para você'])];
+  lat.Items.filter(hasBd).forEach(c=>{if(pool.length<6&&!pool.some(p=>p[0].Id==c.Id))pool.push([c,'Novo na biblioteca'])});
+  let extra='';
+  if(hist.Items[0]){const base=hist.Items[0].SeriesId||hist.Items[0].Id;
+    try{const s=await api(`/Items/${base}/Similar?userId=${S.uid}&Limit=14&Fields=${F}`);extra+=row('Porque você assistiu '+(hist.Items[0].SeriesName||hist.Items[0].Name),s.Items)}catch{}}
+  for(const g of topG){extra+=row('Top em '+g,rec.filter(c=>c.Genres&&c.Genres.includes(g)).slice(0,14))}
+  A.innerHTML=nav('home')+heroHtml(pool)+row('Continue assistindo',res.Items,1)+row('Próximo episódio',nxt.Items,1)+row('Para você',rec.slice(0,20))+extra+row('Adicionados recentemente',lat.Items)+row('Seus favoritos',fav.Items);
+  initHero(pool);focus1()}
+
+async function gridPage(a,type,title){
+  const r=await api(`${U()}/Items?Recursive=true&Fields=${F}&SortBy=SortName&${type}`);
+  A.innerHTML=nav(a)+`<div class="${a=='music'?'grid sqg':'grid'}">${r.Items.map(i=>card(i)).join('')||'<p class="meta">Vazio</p>'}</div>`;focus1()}
+
+async function library(){
+  const r=await api(`${U()}/Views`);
+  A.innerHTML=nav('library')+`<div class="grid wide">${r.Items.map(v=>`<div class="c w f" tabindex="0" data-go="#/lib/${v.Id}"><div class="im" style="background-image:url('${img(v.Id,'Primary',400)}')"></div><p>${esc(v.Name)}</p></div>`).join('')}</div>`;focus1()}
+
+async function lib(id){
+  const r=await api(`${U()}/Items?ParentId=${id}&Fields=${F}&SortBy=SortName`);
+  A.innerHTML=nav('library')+`<div class="grid${r.Items.some(i=>i.IsFolder&&!['Series','Season','BoxSet'].includes(i.Type))?' wide':''}">${r.Items.map(i=>i.IsFolder&&!['Series','Season','BoxSet'].includes(i.Type)?`<div class="c w f" tabindex="0" data-go="#/lib/${i.Id}"><div class="im" style="background-image:url('${img(i.Id)}')"></div><p>${esc(i.Name)}</p></div>`:card(i)).join('')}</div>`;focus1()}
+
+function search(){
+  A.innerHTML=nav('search')+`<div class="pg" style="padding:80px 5% 0"><input id="q" class="f" tabindex="0" placeholder="Buscar filmes, séries, episódios..." style="width:100%;background:var(--card);padding:14px;border-radius:12px"></div><div id="res"></div>`;
+  let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(async()=>{const v=e.target.value.trim();if(!v){$('#res').innerHTML='';return}
+    const r=await api(`${U()}/Items?Recursive=true&SearchTerm=${encodeURIComponent(v)}&Limit=60&Fields=${F}&IncludeItemTypes=Movie,Series,Episode,Audio,MusicAlbum,BoxSet`);
+    $('#res').innerHTML=`<div class="grid" style="padding-top:20px">${r.Items.map(i=>card(i)).join('')}</div>`},300)};$('#q').focus()}
+
+async function item(id){
+  const it=await api(`${U()}/Items/${id}?Fields=${F},People,Chapters,MediaSources`);
+  if(['MusicAlbum','MusicArtist','Audio','Photo','BoxSet','Playlist'].includes(it.Type))return special(it);
+  if(it.IsFolder&&!['Series','Season','BoxSet'].includes(it.Type)){return lib(id)}
+  let body='',playId=id;
+  if(it.Type=='Series'){
+    const [sea,nu]=await Promise.all([api(`/Shows/${id}/Seasons?userId=${S.uid}`),api(`/Shows/NextUp?userId=${S.uid}&SeriesId=${id}&Limit=1`)]);
+    const sid=S.season?.[id]||nu.Items[0]?.SeasonId||sea.Items[0]?.Id;
+    const eps=sid?await api(`/Shows/${id}/Episodes?userId=${S.uid}&seasonId=${sid}&Fields=Overview,UserData`):{Items:[]};
+    playId=nu.Items[0]?.Id||eps.Items[0]?.Id||id;
+    body=`<div class="sel">${sea.Items.map(s=>`<span class="f ${s.Id==sid?'on':''}" tabindex="0" data-season="${s.Id}" data-series="${id}">${esc(s.Name)}</span>`).join('')}</div>`
+      +eps.Items.map(e=>`<div class="ep f" tabindex="0" data-go="#/play/${e.Id}"><div class="im" style="background-image:url('${img(e.Id,'Primary',320)}')">${pct(e)>0&&pct(e)<95?`<div class="bar" style="width:${pct(e)}%"></div>`:''}</div><div><b>${e.IndexNumber||''}. ${esc(e.Name)}</b>${e.UserData?.Played?' ✓':''}<p class="meta">${esc((e.Overview||'').slice(0,160))}</p></div></div>`).join('');
+  }
+  const ppl=(it.People||[]).filter(p=>['Actor','Director','Writer','GuestStar'].includes(p.Type)).slice(0,30);
+  const cast=ppl.length?`<h2>Elenco e equipe</h2><div class="row">${ppl.map(p=>`<div class="c f" tabindex="0" data-go="#/person/${p.Id}" style="width:110px"><div class="im" style="aspect-ratio:1;border-radius:50%;background-image:url('${img(p.Id,'Primary',200)}')"></div><p>${esc(p.Name)}</p><p><small>${esc(p.Role||p.Type)}</small></p></div>`).join('')}</div>`:'';
+  const chs=(it.Chapters||[]).length>1?`<h2>Capítulos</h2><div class="row">${it.Chapters.map((c,i)=>`<div class="c w f" tabindex="0" data-go="#/play/${id}@${Math.floor(c.StartPositionTicks/1e7)}"><div class="im" style="background-image:url('${S.url}/Items/${id}/Images/Chapter/${i}?maxWidth=300&tag=${c.ImageTag}')"></div><p>${esc(c.Name)}</p></div>`).join('')}</div>`:'';
+  const mi=(it.MediaSources||[])[0],vs=mi&&(mi.MediaStreams||[]).find(s=>s.Type=='Video');
+  const info=mi?`<p class="meta" style="padding:10px 5%">${vs?vs.Width+'×'+vs.Height+' '+(vs.Codec||'').toUpperCase()+' · ':''}${(mi.MediaStreams||[]).filter(s=>s.Type=='Audio').map(a=>((a.Language||'')+' '+(a.Codec||'')).trim()).join(', ')} · ${(mi.Container||'').toUpperCase()}${mi.Size?' · '+(mi.Size/1e9).toFixed(1)+' GB':''}</p>`:'';
+  let sim='';try{sim=row('Títulos semelhantes',(await api(`/Items/${id}/Similar?userId=${S.uid}&Limit=14&Fields=${F}`)).Items)}catch{}
+  const ud=it.UserData||{},mins=it.RunTimeTicks?Math.round(it.RunTimeTicks/6e8)+' min':'';
+  A.innerHTML=nav('')+`<div class="hero" style="background-image:url('${bdUrl(it,1600)}')"><div><h1>${esc(it.Name)}</h1><p class="meta">${it.ProductionYear||''} ${mins?'· '+mins:''} ${it.CommunityRating?'· ★'+it.CommunityRating.toFixed(1):''} · ${(it.Genres||[]).join(', ')}</p><p class="ov" style="-webkit-line-clamp:5">${esc(it.Overview)}</p>
+   <span class="btn f" tabindex="0" data-go="#/play/${playId}">▶ ${ud.PlaybackPositionTicks>0?'Continuar':'Assistir'}</span>
+   <span class="btn g f" tabindex="0" id="fv">${ud.IsFavorite?'★ Na lista':'+ Minha Lista'}</span>
+   <span class="btn g f" tabindex="0" id="pl">${ud.Played?'Marcar não visto':'Marcar visto'}</span>
+   <span class="btn g f" tabindex="0" id="pls">+ Playlist</span>${S.admin?'<span class="btn g f" tabindex="0" id="ed">Editar</span>':''}</div></div>`+body+chs+cast+info+sim;
+  $('#fv').onclick=async()=>{await api(`${U()}/FavoriteItems/${id}`,ud.IsFavorite?'DELETE':'POST');route()};
+  $('#pl').onclick=async()=>{await api(`${U()}/PlayedItems/${id}`,ud.Played?'DELETE':'POST');route()};
+  $('#pls').onclick=()=>plMenu(id);if($('#ed'))$('#ed').onclick=()=>edit(it);A.querySelectorAll('[data-season]').forEach(s=>s.onclick=()=>{(S.season=S.season||{})[s.dataset.series]=s.dataset.season;save();route()});
+  focus1()}
+
+async function play(raw){
+  const [id,stt]=String(raw).split('@');
+  const it=await api(`${U()}/Items/${id}`);
+  const ms=(it.MediaSources||[{}])[0],st=ms.MediaStreams||[];
+  const aud=st.filter(s=>s.Type=='Audio'),sub=st.filter(s=>s.Type=='Subtitle');
+  const k=`api_key=${S.token}`,base=`${S.url}/Videos/${id}/stream`,defA=ms.DefaultAudioStreamIndex;
+  const cfg=S.cfg||{},o={a:defA,s:-1,b:cfg.q||0,r:1};if(cfg.aLang){const x=aud.find(a=>a.Language==cfg.aLang);if(x)o.a=x.Index}if(cfg.sLang){const x=sub.find(s=>s.Language==cfg.sLang);if(x)o.s=x.Index}let off=0,tm,hid;
+  A.innerHTML=`<div class="x f" tabindex="0" id="bk">← Voltar</div><div class="pc" id="pc"></div><div class="pm" id="pm"></div><video id="v" controls autoplay></video>`;
+  const v=$('#v'),pos=stt!=null?+stt:(it.UserData?.PlaybackPositionTicks||0)/1e7;
+  const isTc=()=>o.b||o.a!=defA||window.mfFb;
+  const cur=()=>off+v.currentTime;
+  let subN=0;
+  const setSub=()=>{v.querySelectorAll('track').forEach(x=>x.remove());
+    if(o.s>=0){const n=++subN;fetch(`${S.url}/Videos/${id}/${ms.Id}/Subtitles/${o.s}/${Math.floor(off*1e7)}/Stream.vtt?${k}`).then(r=>r.text()).then(tx=>{if(n!=subN)return;const t=document.createElement('track');t.kind='subtitles';t.default=true;t.src=URL.createObjectURL(new Blob([tx],{type:'text/vtt'}));v.appendChild(t);setTimeout(()=>{if(v.textTracks[0])v.textTracks[0].mode='showing'},200)}).catch(()=>{})}};
+  const load=t=>{const tc=isTc();off=tc?t:0;
+    v.src=tc?`${base}.mp4?MediaSourceId=${ms.Id}&videoCodec=h264&audioCodec=aac&AudioStreamIndex=${o.a??''}&maxVideoBitrate=${o.b||20000000}&StartTimeTicks=${Math.floor(t*1e7)}&${k}`:`${base}?static=true&${k}`;
+    v.onloadedmetadata=tc?null:()=>{v.currentTime=t};v.playbackRate=o.r;setSub()};
+  window.mfSeek=d=>{const t=Math.max(0,cur()+d);isTc()?load(t):v.currentTime=t};
+  v.onerror=()=>{if(!window.mfFb){window.mfFb=true;load(cur())}};
+  const rep=p=>api('/Sessions/Playing'+p,'POST',{ItemId:id,MediaSourceId:ms.Id,PositionTicks:Math.floor(cur()*1e7),PlayMethod:isTc()?'Transcode':'DirectPlay',AudioStreamIndex:o.a,SubtitleStreamIndex:o.s}).catch(()=>{});
+  const pm=$('#pm'),pc=$('#pc');
+  const menu=(title,items,sel,set)=>{pm.innerHTML=`<h3>${title}</h3>`+items.map(([l,val])=>`<div class="f ${val==sel?'on':''}" tabindex="0" data-v="${val}">${esc(l)}</div>`).join('');pm.style.display='block';
+    pm.querySelectorAll('[data-v]').forEach(e=>e.onclick=()=>{set(e.dataset.v);pm.style.display='none';load(cur());show()});pm.querySelector('.on,[data-v]').focus()};
+  const btns=[];
+  if(aud.length>1)btns.push(['Áudio',()=>menu('Áudio',aud.map(a=>[a.DisplayTitle||a.Language||'Faixa '+a.Index,a.Index]),o.a,x=>o.a=+x)]);
+  if(sub.length)btns.push(['Legendas',()=>menu('Legendas',[['Desligadas',-1],...sub.map(s=>[s.DisplayTitle||s.Language||'Legenda '+s.Index,s.Index])],o.s,x=>o.s=+x)]);
+  btns.push(['Qualidade',()=>menu('Qualidade',[['Original',0],['1080p',8000000],['720p',4000000],['480p',1500000]],o.b,x=>o.b=+x)]);
+  btns.push(['Velocidade',()=>menu('Velocidade',[0.5,0.75,1,1.25,1.5,2].map(x=>[x+'x',x]),o.r,x=>o.r=+x)]);
+  btns.push(['−10s',()=>mfSeek(-10)],['+10s',()=>mfSeek(10)]);
+  pc.innerHTML=btns.map((b,i)=>`<span class="f" tabindex="0" data-i="${i}">${b[0]}</span>`).join('');
+  pc.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>btns[e.dataset.i][1]());
+  const show=()=>{pc.style.opacity=1;$('#bk').style.opacity=1;clearTimeout(hid);hid=setTimeout(()=>{if(!pm.style.display||pm.style.display=='none'){pc.style.opacity=0;$('#bk').style.opacity=0}},4000)};
+  document.onmousemove=show;
+  v.onplay=()=>rep('');tm=setInterval(()=>rep('/Progress'),10000);
+  v.onended=async()=>{await rep('/Stopped');if(it.Type=='Episode'&&cfg.autoNext!==false){const n=await api(`/Shows/NextUp?userId=${S.uid}&SeriesId=${it.SeriesId}&Limit=1`);if(n.Items[0]&&n.Items[0].Id!=id){location.hash='#/play/'+n.Items[0].Id;return}}history.back()};
+  $('#bk').onclick=async()=>{clearInterval(tm);window.mfSeek=null;document.onmousemove=null;await rep('/Stopped');history.back()};
+  let segs=[];api(`/MediaSegments/${id}`).then(r=>segs=(r.Items||[]).filter(x=>['Intro','Outro','Recap','Preview'].includes(x.Type))).catch(()=>{});
+  const sk=document.createElement('div');sk.className='sk f';sk.tabIndex=0;sk.style.display='none';A.appendChild(sk);
+  v.addEventListener('timeupdate',()=>{const c=cur()*1e7,g=segs.find(x=>c>=x.StartTicks&&c<x.EndTicks-1e7);
+    if(g){sk.style.display='block';sk.textContent=g.Type=='Intro'?'Pular abertura':g.Type=='Outro'?'Pular créditos':'Pular';sk.onclick=()=>{isTc()?load(g.EndTicks/1e7):v.currentTime=g.EndTicks/1e7;sk.style.display='none'}}else sk.style.display='none'});
+  window.mfFb=false;load(pos);show();v.focus()}
+
+/* ---------- Música: mini player global ---------- */
+const MP={q:[],i:0,a:new Audio(),fb:0};
+function mpPlay(q,i){MP.q=q;MP.i=i;MP.fb=0;const t=q[i];MP.a.src=`${S.url}/Audio/${t.Id}/stream?static=true&api_key=${S.token}`;MP.a.play().catch(()=>{});mpUi();api('/Sessions/Playing','POST',{ItemId:t.Id,PositionTicks:0}).catch(()=>{})}
+MP.a.onerror=()=>{const t=MP.q[MP.i];if(t&&!MP.fb){MP.fb=1;MP.a.src=`${S.url}/Audio/${t.Id}/stream.mp3?audioCodec=mp3&audioBitRate=192000&api_key=${S.token}`;MP.a.play().catch(()=>{})}};
+MP.a.onended=()=>{if(MP.i<MP.q.length-1)mpPlay(MP.q,MP.i+1);else mpUi(1)};
+MP.a.ontimeupdate=()=>{const b=$('#mpb');if(b&&MP.a.duration)b.style.width=MP.a.currentTime/MP.a.duration*100+'%'};
+function mpUi(hide){const m=$('#mp'),t=MP.q[MP.i];if(!t||hide){m.style.display='none';document.body.style.paddingBottom=0;if(hide)MP.a.pause();return}
+  m.style.display='flex';document.body.style.paddingBottom='72px';
+  m.innerHTML=`<div class="mi" style="background-image:url('${img(t.AlbumId||t.Id,'Primary',100)}')"></div><div class="mt"><b>${esc(t.Name)}</b><br><small>${esc(t.AlbumArtist||t.Artists?.[0]||'')}</small><div class="mbar"><div id="mpb"></div></div></div><span class="f" tabindex="0" id="m1">⏮</span><span class="f" tabindex="0" id="m2">${MP.a.paused?'▶':'⏸'}</span><span class="f" tabindex="0" id="m3">⏭</span><span class="f" tabindex="0" id="m5">Letra</span><span class="f" tabindex="0" id="m4">✕</span>`;
+  $('#m1').onclick=()=>mpPlay(MP.q,Math.max(0,MP.i-1));$('#m3').onclick=()=>mpPlay(MP.q,Math.min(MP.q.length-1,MP.i+1));
+  $('#m2').onclick=()=>{MP.a.paused?MP.a.play():MP.a.pause();$('#m2').textContent=MP.a.paused?'▶':'⏸'};$('#m5').onclick=lyrics;$('#m4').onclick=()=>mpUi(1)}
+
+/* ---------- Detalhes especiais: álbum, artista, foto ---------- */
+async function special(it){
+  if(it.Type=='BoxSet')return gridPage('more','ParentId='+it.Id);
+  if(it.Type=='Playlist')return playlist(it);
+  if(it.Type=='MusicAlbum'){
+    const r=await api(`${U()}/Items?ParentId=${it.Id}&IncludeItemTypes=Audio&SortBy=ParentIndexNumber,IndexNumber&Fields=${F}`);const L=r.Items;
+    A.innerHTML=nav('music')+`<div class="pg" style="padding:90px 5% 0;display:flex;gap:20px;flex-wrap:wrap"><div class="c" style="width:200px"><div class="im" style="aspect-ratio:1;background-image:url('${img(it.Id,'Primary',400)}')"></div></div><div><h1>${esc(it.Name)}</h1><p class="meta">${esc(it.AlbumArtist||'')} · ${it.ProductionYear||''} · ${L.length} faixas</p><span class="btn f" tabindex="0" id="pa">▶ Tocar tudo</span><span class="btn g f" tabindex="0" id="sh">Aleatório</span><span class="btn g f" tabindex="0" id="apl">+ Playlist</span></div></div>`
+      +L.map((t,i)=>`<div class="ep f" tabindex="0" data-t="${i}"><b style="width:30px">${t.IndexNumber||i+1}</b><div>${esc(t.Name)}<p class="meta">${t.RunTimeTicks?Math.floor(t.RunTimeTicks/6e8)+':'+String(Math.floor(t.RunTimeTicks/1e7%60)).padStart(2,'0'):''}</p></div></div>`).join('');
+    A.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>mpPlay(L,+e.dataset.t));
+    $('#pa').onclick=()=>L.length&&mpPlay(L,0);$('#sh').onclick=()=>L.length&&mpPlay([...L].sort(()=>Math.random()-.5),0);$('#apl').onclick=()=>plMenu(it.Id);focus1();return}
+  if(it.Type=='MusicArtist'){return gridPage('music',`IncludeItemTypes=MusicAlbum&AlbumArtistIds=${it.Id}`)}
+  if(it.Type=='Audio'){mpPlay([it],0);return history.back()}
+  if(it.Type=='Photo'){
+    const L=(await api(`${U()}/Items?ParentId=${it.ParentId}&IncludeItemTypes=Photo&SortBy=SortName`)).Items;
+    let n=Math.max(0,L.findIndex(x=>x.Id==it.Id)),tm=0;
+    A.innerHTML=`<div class="x f" tabindex="0" id="bk">← Voltar</div><div class="ph" id="ph"></div><div class="phc"><span class="f" tabindex="0" id="pp">⏵ Slideshow</span></div>`;
+    const show=()=>$('#ph').style.backgroundImage=`url('${img(L[n].Id,'Primary',1920)}')`,go=d=>{n=(n+d+L.length)%L.length;show()};
+    window.phKey=k=>k=='ArrowLeft'?(go(-1),1):k=='ArrowRight'?(go(1),1):0;
+    $('#pp').onclick=()=>{if(tm){clearInterval(tm);tm=0;$('#pp').textContent='⏵ Slideshow'}else{tm=window.phTm=setInterval(()=>go(1),5000);$('#pp').textContent='⏸ Pausar'}};
+    $('#bk').onclick=()=>history.back();show();$('#bk').focus();return}
+}
+
+/* ---------- TV ao vivo ---------- */
+async function live(){
+  const r=await api(`/LiveTv/Channels?userId=${S.uid}&AddCurrentProgram=true&Limit=300`);
+  A.innerHTML=nav('live')+`<div class="grid wide">${r.Items.map(c=>`<div class="c w f" tabindex="0" data-go="#/tv/${c.Id}"><div class="im ch" style="background-image:url('${img(c.Id,'Primary',320)}');background-size:contain;background-repeat:no-repeat;background-position:center"></div><p>${esc(c.Name)}</p><p><small>${esc(c.CurrentProgram?.Name||'')}</small></p></div>`).join('')||'<p class="meta">Nenhum canal configurado no servidor.</p>'}</div>`;focus1()}
+async function tv(id){
+  const body={UserId:S.uid,AutoOpenLiveStream:true,MaxStreamingBitrate:20000000,DeviceProfile:{MaxStreamingBitrate:20000000,DirectPlayProfiles:[],TranscodingProfiles:[{Container:'ts',Type:'Video',AudioCodec:'aac',VideoCodec:'h264',Context:'Streaming',Protocol:'hls',MaxAudioChannels:'2',BreakOnNonKeyFrames:true}]}};
+  const pi=await api(`/Items/${id}/PlaybackInfo?UserId=${S.uid}`,'POST',body),m=pi.MediaSources[0];
+  let tu=m.TranscodingUrl||`/Videos/${id}/master.m3u8?MediaSourceId=${m.Id}`;if(!/api_key/i.test(tu))tu+=(tu.includes('?')?'&':'?')+'api_key='+S.token;
+  const u=S.url+tu;
+  A.innerHTML=`<div class="x f" tabindex="0" id="bk">← Voltar</div><video id="v" controls autoplay></video>`;
+  const v=$('#v');
+  if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=u;
+  else{await new Promise(r=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js';s.onload=r;s.onerror=r;document.head.appendChild(s)});
+    if(window.Hls){const h=new Hls();h.loadSource(u);h.attachMedia(v);window.mfHls=h}else v.src=u}
+  $('#bk').onclick=()=>{window.mfHls&&window.mfHls.destroy();window.mfHls=null;history.back()};$('#bk').focus()}
+
+/* ---------- Perfis ---------- */
+function bindAcc(){A.querySelectorAll('[data-acc]').forEach(e=>e.onclick=()=>{const a=S.accs[e.dataset.acc];S.url=a.url;S.token=a.token;S.uid=a.uid;S.admin=!!a.admin;save();location.hash='#/home';route()})}
+function profile(){
+  A.innerHTML=nav('profile')+`<div class="login" style="margin-top:90px"><h1>Perfis</h1>${(S.accs||[]).map((a,i)=>`<div class="btn g f" tabindex="0" data-acc="${i}">${esc(a.name)} <small>${esc(a.url)}</small></div>`).join('')}<div class="btn f" tabindex="0" id="add">+ Adicionar conta</div><div class="btn g f" tabindex="0" id="out">Sair</div></div>`;
+  bindAcc();$('#add').onclick=()=>{S.token='';save();login()};
+  $('#out').onclick=()=>{S.accs=(S.accs||[]).filter(a=>a.token!=S.token);S.token='';save();login()};focus1()}
+
+/* ---------- Playlists, coleções, guia, gravações, letras ---------- */
+async function plMenu(itemId){
+  const r=await api(`${U()}/Items?IncludeItemTypes=Playlist&Recursive=true`);
+  const d=document.createElement('div');d.id='plm';d.className='pm';d.style.cssText='display:block;left:50%;top:50%;right:auto;transform:translate(-50%,-50%)';
+  d.innerHTML=`<h3>Adicionar à playlist</h3>${r.Items.map(p=>`<div class="f" tabindex="0" data-p="${p.Id}">${esc(p.Name)}</div>`).join('')}<input id="pn" class="f" tabindex="0" placeholder="Nova playlist..." style="background:#000;padding:10px;border-radius:8px;width:100%;margin:6px 0"><div class="f" tabindex="0" id="pc2">Criar</div><div class="f" tabindex="0" id="px">Fechar</div>`;
+  document.body.appendChild(d);const close=()=>d.remove();
+  d.querySelectorAll('[data-p]').forEach(e=>e.onclick=async()=>{await api(`/Playlists/${e.dataset.p}/Items?ids=${itemId}&userId=${S.uid}`,'POST');close()});
+  d.querySelector('#pc2').onclick=async()=>{const n=d.querySelector('#pn').value.trim();if(n){await api('/Playlists','POST',{Name:n,Ids:[itemId],UserId:S.uid});close()}};
+  d.querySelector('#px').onclick=close;d.querySelector('[data-p],#pn').focus()}
+
+function more(){
+  A.innerHTML=nav('more')+`<div class="grid wide">${[['coll','Coleções'],['pls','Playlists'],['recs','Gravações'],['guide','Guia de TV'],['live','TV ao vivo'],['list','Minha Lista'],['settings','Configurações'],...(S.admin?[['admin','Painel do servidor']]:[])].map(([r,l])=>`<div class="c w f" tabindex="0" data-go="#/${r}"><div class="im" style="display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700">${l}</div></div>`).join('')}</div>`;focus1()}
+
+async function playlist(it){
+  const r=await api(`/Playlists/${it.Id}/Items?userId=${S.uid}&Fields=${F}`),L=r.Items;
+  A.innerHTML=nav('more')+`<div class="pg" style="padding:90px 5% 0"><h1>${esc(it.Name)}</h1><p class="meta">${L.length} itens</p><span class="btn f" tabindex="0" id="pa">▶ Tocar tudo</span></div>`
+   +L.map((t,i)=>`<div class="ep f" tabindex="0" data-t="${i}"><div class="im" style="width:90px;background-image:url('${img(t.AlbumId||t.Id,'Primary',200)}')"></div><div>${esc(t.Name)}<p class="meta">${esc(t.AlbumArtist||t.SeriesName||'')}</p></div><span class="btn g f" tabindex="0" data-rm="${t.PlaylistItemId}" style="margin-left:auto;padding:6px 12px">✕</span></div>`).join('');
+  const go=i=>L[i].MediaType=='Audio'?mpPlay(L.filter(x=>x.MediaType=='Audio'),L.filter(x=>x.MediaType=='Audio').indexOf(L[i])):location.hash='#/play/'+L[i].Id;
+  A.querySelectorAll('[data-t]').forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-rm]'))return;go(+e.dataset.t)});
+  A.querySelectorAll('[data-rm]').forEach(e=>e.onclick=async()=>{await api(`/Playlists/${it.Id}/Items?entryIds=${e.dataset.rm}`,'DELETE');route()});
+  $('#pa').onclick=()=>L.length&&go(0);focus1()}
+
+async function guide(){
+  const ch=(await api(`/LiveTv/Channels?userId=${S.uid}&Limit=40`)).Items,now=new Date(),end=new Date(now.getTime()+6*36e5);
+  const pr=ch.length?await api(`/LiveTv/Programs?UserId=${S.uid}&ChannelIds=${ch.map(c=>c.Id).join(',')}&MinEndDate=${now.toISOString()}&MaxStartDate=${end.toISOString()}&EnableTotalRecordCount=false&SortBy=StartDate`):{Items:[]};
+  const by={};pr.Items.forEach(p=>(by[p.ChannelId]=by[p.ChannelId]||[]).push(p));
+  const hm=d=>new Date(d).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  A.innerHTML=nav('more')+`<div class="pg" style="padding-top:20px">`+(ch.map(c=>`<h2>${esc(c.Name)}</h2><div class="row">${(by[c.Id]||[]).map(p=>`<div class="c w f" tabindex="0" data-prog="${p.Id}" data-ch="${c.Id}" data-air="${new Date(p.StartDate)<=now?1:0}" style="background:var(--card);padding:10px"><p><b>${esc(p.Name)}</b></p><p><small>${hm(p.StartDate)} – ${hm(p.EndDate)}</small></p></div>`).join('')||'<p class="meta" style="padding:0 5%">Sem programação</p>'}</div>`).join('')||'<p class="meta" style="padding:0 5%">Nenhum canal.</p>')+'</div>';
+  A.querySelectorAll('[data-prog]').forEach(e=>e.onclick=()=>{
+    const d=document.createElement('div');d.id='plm';d.className='pm';d.style.cssText='display:block;left:50%;top:50%;right:auto;transform:translate(-50%,-50%)';
+    d.innerHTML=`<h3>Programa</h3>${e.dataset.air=='1'?'<div class="f" tabindex="0" id="w">Assistir agora</div>':''}<div class="f" tabindex="0" id="r">Gravar</div><div class="f" tabindex="0" id="x">Fechar</div>`;document.body.appendChild(d);
+    const w=d.querySelector('#w');if(w)w.onclick=()=>{d.remove();location.hash='#/tv/'+e.dataset.ch};
+    d.querySelector('#r').onclick=async()=>{try{const df=await api(`/LiveTv/Timers/Defaults?programId=${e.dataset.prog}`);await api('/LiveTv/Timers','POST',df)}catch{}d.remove()};
+    d.querySelector('#x').onclick=()=>d.remove();(w||d.querySelector('#r')).focus()});
+  focus1()}
+
+async function recs(){
+  const [r,t]=await Promise.all([api(`/LiveTv/Recordings?userId=${S.uid}&Fields=${F}`),api('/LiveTv/Timers')]);
+  A.innerHTML=nav('more')+`<div class="pg" style="padding-top:20px">${row('Gravações',r.Items,1)}<h2>Agendadas</h2>${t.Items.map(x=>`<div class="ep f" tabindex="0" data-tm="${x.Id}"><div><b>${esc(x.Name)}</b><p class="meta">${esc(x.ChannelName||'')} · ${new Date(x.StartDate).toLocaleString()} · toque para cancelar</p></div></div>`).join('')||'<p class="meta" style="padding:0 5%">Nada agendado.</p>'}</div>`;
+  A.querySelectorAll('[data-tm]').forEach(e=>e.onclick=async()=>{await api('/LiveTv/Timers/'+e.dataset.tm,'DELETE');route()});focus1()}
+
+async function lyrics(){
+  const t=MP.q[MP.i];let L=[];try{L=(await api(`/Audio/${t.Id}/Lyrics`)).Lyrics||[]}catch{}
+  const d=document.createElement('div');d.id='lyr';
+  d.innerHTML=`<div class="x f" tabindex="0" id="lx">✕ Fechar</div>`+(L.length?L.map(l=>`<p>${esc(l.Text)}</p>`).join(''):'<p>Sem letra disponível</p>');document.body.appendChild(d);
+  const up=()=>{const c=MP.a.currentTime*1e7;let k=-1;L.forEach((l,i)=>{if(l.Start!=null&&l.Start<=c)k=i});d.querySelectorAll('p').forEach((p,i)=>p.classList.toggle('on',i==k));const e=d.querySelector('p.on');if(e)e.scrollIntoView({block:'center',behavior:'smooth'})};
+  MP.a.addEventListener('timeupdate',up);$('#lx').onclick=()=>{MP.a.removeEventListener('timeupdate',up);d.remove()};$('#lx').focus()}
+
+/* ---------- Navegação com filtros, ordenação e gêneros ---------- */
+async function browse(a,types){
+  const q=S.q=S.q||{},o=q[a]=q[a]||{sort:'SortName',ord:'Ascending',f:'',g:''};
+  const [gen,r]=await Promise.all([api(`/Genres?userId=${S.uid}&IncludeItemTypes=${types}&SortBy=SortName`).catch(()=>({Items:[]})),
+    api(`${U()}/Items?Recursive=true&Fields=${F}&IncludeItemTypes=${types}&SortBy=${o.sort}&SortOrder=${o.ord}${o.f?'&Filters='+o.f:''}${o.g?'&Genres='+encodeURIComponent(o.g):''}&Limit=400`)]);
+  const S1=[['SortName','Ascending','Nome'],['DateCreated','Descending','Adicionados'],['ProductionYear','Descending','Ano'],['CommunityRating','Descending','Nota']];
+  const F1=[['','Todos'],['IsUnplayed','Não vistos'],['IsPlayed','Vistos'],['IsFavorite','Favoritos']];
+  const chip=(t,on,at)=>`<span class="f ${on?'on':''}" tabindex="0" ${at}>${t}</span>`;
+  A.innerHTML=nav(a)+`<div style="padding-top:70px"><div class="sel">${S1.map(s=>chip(s[2],o.sort==s[0],`data-s="${s[0]}" data-o="${s[1]}"`)).join('')}</div><div class="sel">${F1.map(f=>chip(f[1],o.f==f[0],`data-f="${f[0]}"`)).join('')}</div><div class="sel">${chip('Todos os gêneros',!o.g,'data-g=""')}${gen.Items.slice(0,24).map(g=>chip(esc(g.Name),o.g==g.Name,`data-g="${esc(g.Name)}"`)).join('')}</div></div><div class="grid" style="padding-top:10px">${r.Items.map(i=>card(i)).join('')||'<p class="meta">Nada encontrado</p>'}</div>`;
+  A.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{o.sort=e.dataset.s;o.ord=e.dataset.o;browse(a,types)});
+  A.querySelectorAll('[data-f]').forEach(e=>e.onclick=()=>{o.f=e.dataset.f;browse(a,types)});
+  A.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>{o.g=e.dataset.g;browse(a,types)});
+  setTimeout(()=>A.querySelector('.grid .c')?.focus(),50)}
+
+/* ---------- Quick Connect e login ---------- */
+function finish(r){S.token=r.AccessToken;S.uid=r.User.Id;S.admin=!!(r.User.Policy&&r.User.Policy.IsAdministrator);
+  S.accs=(S.accs||[]).filter(a=>!(a.url==S.url&&a.uid==S.uid));S.accs.push({url:S.url,uid:S.uid,token:S.token,name:r.User.Name,admin:S.admin});save();location.hash='#/home';route()}
+async function qc(){
+  S.url=$('#u').value.trim().replace(/\/$/,'');S.token='';
+  try{const q=await api('/QuickConnect/Initiate','POST');$('#er').textContent='Código: '+q.Code+' — aprove em Configurações > Quick Connect no Jellyfin';
+    const t=setInterval(async()=>{try{const s=await api('/QuickConnect/Connect?secret='+q.Secret);if(s.Authenticated){clearInterval(t);finish(await api('/Users/AuthenticateWithQuickConnect','POST',{Secret:q.Secret}))}}catch{}},3000)}
+  catch(e){$('#er').textContent='Quick Connect indisponível ('+e+')'}}
+
+/* ---------- Configurações ---------- */
+function settings(){
+  const c=S.cfg=S.cfg||{};
+  const on=(k,v)=>k=='autoNext'?(c.autoNext!==false)==v:String(c[k]??(k=='q'?0:''))==String(v);
+  const chips=(k,L)=>`<div class="sel">${L.map(([v,l])=>`<span class="f ${on(k,v)?'on':''}" tabindex="0" data-k="${k}" data-v="${v}">${l}</span>`).join('')}</div>`;
+  A.innerHTML=nav('more')+`<div class="pg" style="padding:90px 0"><h2>Qualidade padrão</h2>${chips('q',[[0,'Original'],[8000000,'1080p'],[4000000,'720p'],[1500000,'480p']])}<h2>Próximo episódio automático</h2>${chips('autoNext',[[true,'Ligado'],[false,'Desligado']])}<h2>Idioma do áudio</h2>${chips('aLang',[['','Padrão'],['por','Português'],['eng','Inglês'],['jpn','Japonês'],['spa','Espanhol']])}<h2>Idioma das legendas</h2>${chips('sLang',[['','Desligadas'],['por','Português'],['eng','Inglês'],['spa','Espanhol']])}</div>`;
+  A.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{const v=e.dataset.v;c[e.dataset.k]=v=='true'?true:v=='false'?false:e.dataset.k=='q'?+v:v;save();settings()});focus1()}
+
+/* ---------- Painel do servidor (admin) e edição de metadados ---------- */
+async function admin(){
+  const [i,ss,tk]=await Promise.all([api('/System/Info'),api('/Sessions?ActiveWithinSeconds=960'),api('/ScheduledTasks?isHidden=false')]);
+  A.innerHTML=nav('more')+`<div class="pg" style="padding:90px 5%"><h1>Painel do servidor</h1><p class="meta">${esc(i.ServerName)} · Jellyfin ${esc(i.Version)} · ${esc(i.OperatingSystem||'')}</p><span class="btn f" tabindex="0" id="sc">Escanear bibliotecas</span><span class="btn g f" tabindex="0" id="rs">Reiniciar servidor</span><h2 style="margin-left:0">Sessões ativas</h2>${ss.map(s=>`<p class="meta">${esc(s.UserName||'')} · ${esc(s.Client)} · ${esc(s.DeviceName)} ${s.NowPlayingItem?'▶ '+esc(s.NowPlayingItem.Name):''}</p>`).join('')||'<p class="meta">Nenhuma</p>'}<h2 style="margin-left:0">Tarefas agendadas (toque para executar)</h2>${tk.map(t=>`<div class="ep f" tabindex="0" data-tk="${t.Id}" style="padding:6px 0"><div>${esc(t.Name)} <small class="meta">${esc(t.State)}</small></div></div>`).join('')}</div>`;
+  $('#sc').onclick=async()=>{await api('/Library/Refresh','POST');$('#sc').textContent='Escaneando...'};
+  let c=0;$('#rs').onclick=async()=>{if(!c++){$('#rs').textContent='Toque de novo para confirmar';return}await api('/System/Restart','POST').catch(()=>{});$('#rs').textContent='Reiniciando...'};
+  A.querySelectorAll('[data-tk]').forEach(e=>e.onclick=async()=>{await api('/ScheduledTasks/Running/'+e.dataset.tk,'POST');e.querySelector('small').textContent='Executando'});focus1()}
+function edit(it){
+  const d=document.createElement('div');d.id='plm';d.className='pm';d.style.cssText='display:block;left:50%;top:50%;right:auto;transform:translate(-50%,-50%);width:min(560px,90vw)';
+  d.innerHTML=`<h3>Editar metadados</h3><input id="en" class="f" tabindex="0" value="${esc(it.Name)}" style="background:#000;padding:10px;border-radius:8px;width:100%;margin:4px 0"><textarea id="eo" class="f" tabindex="0" rows="6" style="background:#000;color:#fff;padding:10px;border-radius:8px;width:100%;border:0">${esc(it.Overview||'')}</textarea><div class="f" tabindex="0" id="es">Salvar</div><div class="f" tabindex="0" id="er2">Atualizar metadados da internet</div><div class="f" tabindex="0" id="ex">Fechar</div>`;
+  document.body.appendChild(d);
+  d.querySelector('#es').onclick=async()=>{try{await api('/Items/'+it.Id,'POST',{...it,Name:d.querySelector('#en').value,Overview:d.querySelector('#eo').value,Genres:it.Genres||[],Tags:it.Tags||[],ProviderIds:it.ProviderIds||{},People:it.People||[],Studios:it.Studios||[],TagItems:it.TagItems||[],GenreItems:it.GenreItems||[]})}catch{}d.remove();route()};
+  d.querySelector('#er2').onclick=async()=>{await api(`/Items/${it.Id}/Refresh?metadataRefreshMode=FullRefresh&imageRefreshMode=FullRefresh&replaceAllMetadata=false`,'POST').catch(()=>{});d.remove()};
+  d.querySelector('#ex').onclick=()=>d.remove();d.querySelector('#en').focus()}
+
+/* ---------- Roteador e navegação por controle remoto ---------- */
+async function route(){
+  clearInterval(window.phTm);clearInterval(window.hTm);window.phKey=null;document.querySelectorAll('#plm,#lyr').forEach(x=>x.remove());
+  if(!S.token){return login()}
+  const [,p,a]=(location.hash||'#/home').split('/');
+  try{
+    if(p=='home')await home();else if(p=='movies')await browse('movies','Movie');
+    else if(p=='shows')await browse('shows','Series');
+    else if(p=='library')await library();else if(p=='lib')await lib(a);
+    else if(p=='list')await gridPage('list','Filters=IsFavorite&IncludeItemTypes=Movie,Series,Episode','Minha Lista');
+    else if(p=='music')await gridPage('music','IncludeItemTypes=MusicAlbum');else if(p=='photos')await gridPage('photos','IncludeItemTypes=PhotoAlbum');else if(p=='live')await live();else if(p=='tv')await tv(a);else if(p=='profile')profile();else if(p=='more')more();else if(p=='settings')settings();else if(p=='admin')await admin();else if(p=='person')await gridPage('movies','IncludeItemTypes=Movie,Series&PersonIds='+a);else if(p=='coll')await gridPage('more','IncludeItemTypes=BoxSet');else if(p=='pls')await gridPage('more','IncludeItemTypes=Playlist');else if(p=='recs')await recs();else if(p=='guide')await guide();else if(p=='search')search();else if(p=='item')await item(a);else if(p=='play')await play(a);else location.hash='#/home'
+  }catch(e){if(e==401){S.token='';save();login()}else A.innerHTML=`<div class="login"><p>Erro ao carregar (${e}).</p><div class="btn f" tabindex="0" onclick="route()">Tentar de novo</div></div>`}}
+const focus1=()=>setTimeout(()=>(A.querySelector('#hp')||A.querySelector('.hero .f')||A.querySelector('.c'))?.focus({preventScroll:true}),60);
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go});
+document.addEventListener('keydown',e=>{
+  const k=e.key;document.body.classList.add('kb');
+  if(window.phKey&&$('#ph')&&phKey(k)){e.preventDefault();return}
+  if(k=='Enter'&&document.activeElement.classList.contains('f')&&document.activeElement.tagName!='INPUT'){document.activeElement.click();return}
+  if(['Escape','Backspace','GoBack','BrowserBack'].includes(k)||e.keyCode==4){if(document.activeElement.tagName!='INPUT'){e.preventDefault();if($('#lx'))$('#lx').click();else if($('#plm'))$('#plm').remove();else if($('video'))$('#bk').click();else history.back()}return}
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
+  if(k=='Enter'&&$('.sk')&&$('.sk').style.display=='block'&&document.activeElement.tagName=='VIDEO'){e.preventDefault();$('.sk').click();return}
+  if($('video')&&window.mfSeek&&!$('#pm').style.display.startsWith('block')){if(k=='ArrowLeft'){e.preventDefault();mfSeek(-10);return}if(k=='ArrowRight'){e.preventDefault();mfSeek(10);return}if(k=='ArrowUp'||k=='ArrowDown'){e.preventDefault();$('#pc [data-i]').focus();return}}
+  if(!d||$('video')&&$('#pm').style.display!='block'&&!document.activeElement.closest('#pc')||document.activeElement.tagName=='INPUT')return;
+  e.preventDefault();
+  const cur=document.activeElement.classList.contains('f')?document.activeElement:A.querySelector('.f');
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best,bs=1e9;
+  document.querySelectorAll('.f').forEach(el=>{if(el==cur)return;const q=el.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy;
+    if(d[0]&&x*d[0]<=1||d[1]&&y*d[1]<=1)return;
+    const s=d[0]?Math.abs(x)+Math.abs(y)*3:Math.abs(y)+Math.abs(x)*3;if(s<bs){bs=s;best=el}});
+  if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}});
+if(!matchMedia('(hover:hover)').matches)document.body.classList.add('kb');
+let tiltEl=null;
+if(matchMedia('(hover:hover)').matches)document.addEventListener('mousemove',e=>{
+  document.body.classList.remove('kb');
+  const im=e.target.closest&&e.target.closest('.c .im');
+  if(tiltEl&&tiltEl!==im){tiltEl.style.transform='';tiltEl=null}
+  if(!im)return;tiltEl=im;const r=im.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  im.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.07) translateY(-4px)`;
+  im.style.setProperty('--gx',(x+.5)*100+'%');im.style.setProperty('--gy',(y+.5)*100+'%')});
+route();
+</script></body></html>
